@@ -1,0 +1,57 @@
+# Shopify Theme Development Rules for Claude Code
+
+## Project Context
+This is a Shopify theme project using Liquid templates, modern CSS, and vanilla JavaScript.
+
+## File Structure
+- /sections/ - Reusable Shopify sections
+- /snippets/ - Smaller reusable components  
+- /templates/ - Page templates
+- /assets/ - CSS, JS, images
+- /config/ - Theme settings
+- /locales/ - Translations
+
+## Development Workflow
+1. Clone repository and create feature branch for each ticket
+2. Make code changes locally
+3. Commit and push to GitHub
+4. GitHub syncs automatically with Shopify
+5. Preview changes on Shopify store
+6. Make theme settings adjustments in Shopify admin if needed
+7. Git rebase local copy before next code changes
+8. Commit with clear messages including ticket numbers
+
+## Liquid Template Rules
+- Use {% schema %} blocks for section settings
+- ALWAYS include "presets" in schema for sections to appear in customizer
+- Use semantic HTML5 elements
+- Follow Shopify's section/block pattern for flexibility
+
+## Schema Best Practices
+- Include "presets" block (even if empty) for all sections
+- Use straight ASCII quotes "" not Unicode quotes ""
+- Provide sensible defaults for all settings
+- Group related settings with headers
+
+## CSS Guidelines
+- Use CSS custom properties for theme colors/spacing
+- Mobile-first responsive design
+- Prefer utility classes when appropriate
+- Keep specificity low
+
+## JavaScript Guidelines  
+- Vanilla JS preferred (avoid jQuery)
+- Use ES6+ features
+- Keep scripts modular and scoped
+- Use Shopify's Ajax API for cart operations
+
+## Git Workflow
+- Feature branches: fix-TICK-### or feature-TICK-###
+- Clear commit messages with ticket numbers
+- Push to GitHub for automatic Shopify dev theme sync
+
+## Common Pitfalls to Avoid
+- ❌ Editing directly in Shopify Theme Editor on GitHub branches
+- ❌ Forgetting "presets" in section schema
+- ❌ Using Unicode quotes in JSON schema
+- ❌ Not rebasing before making new code changes
